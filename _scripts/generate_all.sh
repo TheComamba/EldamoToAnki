@@ -38,3 +38,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/lib/shared.sh"
 ensure_venv
 cd "$ROOT_DIR"
 "$VENV_PYTHON" update_anki_exports.py
+
+# Keep the card counts in the README in line with the new word lists.
+echo
+"$VENV_PYTHON" update_readme_counts.py

@@ -18,21 +18,21 @@ If you downloaded the deck from AnkiWeb, the same steps apply.
 Some lists can be found in the [`output`][output] folder of this repository. They are ready to be imported. They do not include any names, phrases, or archaïc words. The Neo-Quenya and Neo-Sindarin lists do not include deprecated words.
 
 The lists are:
-- [Adunaic](https://github.com/TheComamba/EldamoToAnki/blob/main/output/Adunaic.txt) (ca. 180 cards)
-- [Black Speech](https://github.com/TheComamba/EldamoToAnki/blob/main/output/Black-Speech.txt) (ca. 40 cards)
-- [Early Noldorin](https://github.com/TheComamba/EldamoToAnki/blob/main/output/Early-Noldorin.txt) (ca. 700 cards)
-- [Early Quenya](https://github.com/TheComamba/EldamoToAnki/blob/main/output/Early-Quenya.txt) (ca. 3000 cards)
-- [Gnomish](https://github.com/TheComamba/EldamoToAnki/blob/main/output/Gnomish.txt) (ca. 2600 cards)
-- [Khuzdul](https://github.com/TheComamba/EldamoToAnki/blob/main/output/Khuzdul.txt) (ca. 40 cards)
-- [Middle Quenya](https://github.com/TheComamba/EldamoToAnki/blob/main/output/Middle-Quenya.txt) (ca. 2100 cards)
-- [Noldorin](https://github.com/TheComamba/EldamoToAnki/blob/main/output/Noldorin.txt) (ca. 1200 cards)
-- [Primitive Elvish](https://github.com/TheComamba/EldamoToAnki/blob/main/output/Primitive.txt) (ca. 800 cards)
-- [Neo-Primitive Elvish](https://github.com/TheComamba/EldamoToAnki/blob/main/output/Neo-Primitive.txt) (ca. 800 cards)
-- [Quenya](https://github.com/TheComamba/EldamoToAnki/blob/main/output/Quenya.txt) (ca. 2200 cards)
-- [Neo-Quenya](https://github.com/TheComamba/EldamoToAnki/blob/main/output/Neo-Quenya.txt) (ca. 6100 cards)
-- [Sindarin](https://github.com/TheComamba/EldamoToAnki/blob/main/output/Sindarin.txt) (ca. 1200 cards)
-- [Neo-Sindarin](https://github.com/TheComamba/EldamoToAnki/blob/main/output/Neo-Sindarin.txt) (ca. 3200 cards)
-- [Telerin](https://github.com/TheComamba/EldamoToAnki/blob/main/output/Telerin.txt) (ca. 200 words)
+- [Adunaic](https://github.com/TheComamba/EldamoToAnki/blob/main/output/Adunaic.txt) (184 cards)
+- [Black Speech](https://github.com/TheComamba/EldamoToAnki/blob/main/output/Black-Speech.txt) (37 cards)
+- [Early Noldorin](https://github.com/TheComamba/EldamoToAnki/blob/main/output/Early-Noldorin.txt) (695 cards)
+- [Early Quenya](https://github.com/TheComamba/EldamoToAnki/blob/main/output/Early-Quenya.txt) (3028 cards)
+- [Gnomish](https://github.com/TheComamba/EldamoToAnki/blob/main/output/Gnomish.txt) (2631 cards)
+- [Khuzdul](https://github.com/TheComamba/EldamoToAnki/blob/main/output/Khuzdul.txt) (39 cards)
+- [Middle Quenya](https://github.com/TheComamba/EldamoToAnki/blob/main/output/Middle-Quenya.txt) (2107 cards)
+- [Noldorin](https://github.com/TheComamba/EldamoToAnki/blob/main/output/Noldorin.txt) (1237 cards)
+- [Primitive Elvish](https://github.com/TheComamba/EldamoToAnki/blob/main/output/Primitive.txt) (845 cards)
+- [Neo-Primitive Elvish](https://github.com/TheComamba/EldamoToAnki/blob/main/output/Neo-Primitive.txt) (828 cards)
+- [Quenya](https://github.com/TheComamba/EldamoToAnki/blob/main/output/Quenya.txt) (2212 cards)
+- [Neo-Quenya](https://github.com/TheComamba/EldamoToAnki/blob/main/output/Neo-Quenya.txt) (6064 cards)
+- [Sindarin](https://github.com/TheComamba/EldamoToAnki/blob/main/output/Sindarin.txt) (1186 cards)
+- [Neo-Sindarin](https://github.com/TheComamba/EldamoToAnki/blob/main/output/Neo-Sindarin.txt) (3179 cards)
+- [Telerin](https://github.com/TheComamba/EldamoToAnki/blob/main/output/Telerin.txt) (208 cards)
 
 Thanks to the very structured [input data][eldamo-data] curated by [Paul Strack][pfstrack], it is extremely easy to add more languages to that list. Just drop me an issue and I'll do that for you.
 
@@ -70,7 +70,7 @@ The developer scripts in `_scripts/` are bash scripts for Linux and macOS. All o
 |---|---|
 | `_scripts/setup.sh` | Create `.venv` and install the project with dev dependencies |
 | `_scripts/run.sh [ARGS]` | Run `generate.py` from the repository root, e.g. `_scripts/run.sh Quenya --neo` |
-| `_scripts/generate_all.sh [ARGS]` | Regenerate every list in `output/`, then update `anki_exports/` |
+| `_scripts/generate_all.sh [ARGS]` | Regenerate every list in `output/`, then update `anki_exports/` and the card counts in this README |
 | `_scripts/lint.sh [--fix]` | Run ruff (lint + format check); `--fix` applies fixes and reformats |
 | `_scripts/test.sh [PYTEST ARGS]` | Run `lint.sh`, then pytest |
 | `_scripts/update.sh` | Upgrade all dependencies to the newest allowed versions (only releases at least one day old) |
