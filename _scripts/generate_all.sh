@@ -31,3 +31,10 @@ for list in "${lists[@]}"; do
     # shellcheck disable=SC2086 # word splitting separates the language from its flags
     "$run" $list "$@"
 done
+
+# Bring the Anki exports of the maintained lists in line with the new word lists.
+echo
+source "$(dirname "${BASH_SOURCE[0]}")/lib/shared.sh"
+ensure_venv
+cd "$ROOT_DIR"
+"$VENV_PYTHON" update_anki_exports.py

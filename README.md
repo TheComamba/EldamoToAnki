@@ -6,7 +6,14 @@ Takes the marvellous wordlist from [eldamo.org][eldamo] and converts it into inp
 
 The decks for [Neo-Quenya][neo-quenya] and [Neo-Sindarin][neo-sindarin] based on the lists in this repository can be found on Anki (unless they get deleted because they do not receive enough downloads).
 
-Sadly, the update algorithm of Anki is suboptimal. When I share a new version, your version is not synchronised with it. Instead, you'll have to manually delete some cards specified under `update_instructions`, and import the corresponding file from anki_exports.
+## Updating your deck
+
+Anki only ever adds or updates notes when importing; it never removes any. To update your Neo-Quenya or Neo-Sindarin deck to a new version:
+
+1. Download the corresponding file from [`anki_exports`](anki_exports) and import it into Anki (File → Import). Choose your existing deck and make sure "Existing notes" is set to "Update". The file carries the identifiers of the notes, so your existing notes are updated in place and keep their learning progress.
+2. Words that were removed from the list are kept in the file, tagged as `EldamoToAnki::deprecated`. To get rid of them, open the browser, search for `tag:EldamoToAnki::deprecated`, select all notes, and suspend or delete them. Suspending is reversible: if a word ever comes back, it loses the tag again, and you can unsuspend it.
+
+If you downloaded the deck from AnkiWeb, the same steps apply.
 
 Some lists can be found in the [`output`][output] folder of this repository. They are ready to be imported. They do not include any names, phrases, or archaïc words. The Neo-Quenya and Neo-Sindarin lists do not include deprecated words.
 
@@ -63,12 +70,18 @@ The developer scripts in `_scripts/` are bash scripts for Linux and macOS. All o
 |---|---|
 | `_scripts/setup.sh` | Create `.venv` and install the project with dev dependencies |
 | `_scripts/run.sh [ARGS]` | Run `generate.py` from the repository root, e.g. `_scripts/run.sh Quenya --neo` |
-| `_scripts/generate_all.sh [ARGS]` | Regenerate every list in `output/` |
+| `_scripts/generate_all.sh [ARGS]` | Regenerate every list in `output/`, then update `anki_exports/` |
 | `_scripts/lint.sh [--fix]` | Run ruff (lint + format check); `--fix` applies fixes and reformats |
 | `_scripts/test.sh [PYTEST ARGS]` | Run `lint.sh`, then pytest |
 | `_scripts/update.sh` | Upgrade all dependencies to the newest allowed versions (only releases at least one day old) |
 
 Shared logic lives in `_scripts/lib/shared.sh`.
+
+## Anki exports
+
+The files in `anki_exports/` are the record of which note has which Anki GUID. [`update_anki_exports.py`](update_anki_exports.py) brings them in line with `output/`, and is run by `generate_all.sh`. Every old note is paired with at most one new card, in passes: identical front and back, identical front, identical back, and finally a fuzzy match. The fuzzy match needs a nearly identical Tolkienian spelling plus a shared gloss, or an identical spelling plus the same part of speech. Paired notes keep their GUID and get the new content. New cards get a GUID derived from their content. Unpaired old notes stay in the file, tagged `EldamoToAnki::deprecated`, and are revived if a later version brings them back. The script prints every change, so fuzzy matches can be checked afterwards.
+
+To release a new version, run `_scripts/generate_all.sh`, import the updated `anki_exports` files into your own collection as described above, and share the deck. Deprecated notes have to stay in the shared deck, so that users who import it receive the tag.
 
 # Design Decisions
 
