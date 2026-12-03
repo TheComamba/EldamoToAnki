@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "eldamo-to-anki"
+version = "1.0.0"
+description = "Convert the Eldamo word list into text files that can be imported into Anki."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "The Comamba" }]
+requires-python = ">=3.12"
+dependencies = [
+    "requests>=2.32",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9",
+    "pytest-cov>=7",
+    "ruff>=0.6",
+]
+
+[project.urls]
+Homepage = "https://github.com/TheComamba/EldamoToAnki"
+Source = "https://github.com/TheComamba/EldamoToAnki"
+Issues = "https://github.com/TheComamba/EldamoToAnki/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["eldamo_to_anki"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]

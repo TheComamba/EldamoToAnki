@@ -1,5 +1,7 @@
 import unittest
+
 from eldamo_to_anki.variants import remove_duplicate_translations
+
 
 class TestVariants(unittest.TestCase):
     def test_remove_duplicate_translations_with_asterisk(self):
@@ -125,5 +127,6 @@ class TestVariants(unittest.TestCase):
         deduped = remove_duplicate_translations(words)
         self.assertEqual(deduped, ["(the) end"])
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     unittest.main()

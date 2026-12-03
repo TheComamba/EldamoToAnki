@@ -22,14 +22,14 @@ if not os.path.exists(old_data_file_path):
     sys.exit(1)
 
 new_data = []
-with open(new_data_file_path, "r") as new_data_file:
+with open(new_data_file_path) as new_data_file:
     for line in new_data_file:
         front, back = line.strip().split("|")
         new_data.append((front, back))
 
 preamble = []
 old_data = []
-with open(old_data_file_path, "r") as old_data_file:
+with open(old_data_file_path) as old_data_file:
     for line in old_data_file:
         if line.startswith("#"):
             preamble.append(line)
@@ -66,7 +66,7 @@ for guid, front, back in deleted_cards:
 
 duplicates = []
 for i, (guid, front, back) in enumerate(old_data):
-    for j, (guid2, front2, back2) in enumerate(old_data):
+    for j, (_guid2, front2, back2) in enumerate(old_data):
         if i == j:
             continue
         if front == front2 and back == back2:
@@ -84,7 +84,7 @@ for guid, front, back in duplicates:
 new_cards = []
 for new_front, new_back in new_data:
     is_new = True
-    for guid, front, back in old_data:
+    for _guid, front, _back in old_data:
         if front == new_front:
             is_new = False
             break
@@ -93,14 +93,17 @@ for new_front, new_back in new_data:
 
 if len(new_cards) > 0:
     print()
-    print("New cards were added. Please import the file into Anki **after** adjusting the currently stored cards.")
+    print(
+        "New cards were added. "
+        "Please import the file into Anki **after** adjusting the currently stored cards."
+    )
 for front, back in new_cards:
     print("|", front, "|", back)
 
 with open(old_data_file_path, "w") as old_data_file:
     for line in preamble:
         old_data_file.write(line)
-    
+
     for guid, front, back in old_data:
         old_data_file.write(f"{guid}\t{front}\t{back}\t\n")
 

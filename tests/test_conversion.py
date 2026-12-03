@@ -1,6 +1,8 @@
 import unittest
 from types import SimpleNamespace
+
 from eldamo_to_anki.conversion import split_word_map, words_to_maps
+
 
 class TestConversion(unittest.TestCase):
     def test_words_with_several_translations_are_split_at_comma_or_semicolon(self):
@@ -15,14 +17,22 @@ class TestConversion(unittest.TestCase):
         self.assertEqual(maps[2]["test"], "test")
 
     def test_verbs_with_several_translations_get_to_prepended(self):
-        words = {"tolkienian_word": "gwathra", "english_word": "to dim, obscure", "part_of_speech": "vb"}
+        words = {
+            "tolkienian_word": "gwathra",
+            "english_word": "to dim, obscure",
+            "part_of_speech": "vb",
+        }
         maps = split_word_map(words)
         self.assertEqual(len(maps), 2)
         self.assertEqual(maps[0]["english_word"], "to dim")
         self.assertEqual(maps[1]["english_word"], "to obscure")
 
     def test_to_prepending_respects_markers(self):
-        words = {"tolkienian_word": "bla", "english_word": "to be, *to not be, €to something, (lit.) to verily exist", "part_of_speech": "vb"}
+        words = {
+            "tolkienian_word": "bla",
+            "english_word": "to be, *to not be, €to something, (lit.) to verily exist",
+            "part_of_speech": "vb",
+        }
         maps = split_word_map(words)
         self.assertEqual(len(maps), 4)
         self.assertEqual(maps[0]["english_word"], "to be")
@@ -31,7 +41,13 @@ class TestConversion(unittest.TestCase):
         self.assertEqual(maps[3]["english_word"], "(lit.) to verily exist")
 
     def test_to_is_not_prepended_for_defective_verbs(self):
-        words = {"tolkienian_word": "bla", "english_word": "can, could, may, might, must, ought, quoth, said, says, shall, should, would", "part_of_speech": "vb"}
+        words = {
+            "tolkienian_word": "bla",
+            "english_word": (
+                "can, could, may, might, must, ought, quoth, said, says, shall, should, would"
+            ),
+            "part_of_speech": "vb",
+        }
         maps = split_word_map(words)
         self.assertEqual(maps[0]["english_word"], "can")
         self.assertEqual(maps[1]["english_word"], "could")
@@ -59,11 +75,19 @@ class TestConversion(unittest.TestCase):
         self.assertEqual(maps[0]["english_word"], "(orig.) to bla")
 
     def test_words_are_only_split_outside_parenthesis(self):
-        words = {"tolkienian_word": "cólima", "english_word": "bearable, light (of burdens and things comparable, troubles, labors, afflications)"}
+        words = {
+            "tolkienian_word": "cólima",
+            "english_word": (
+                "bearable, light (of burdens and things comparable, troubles, labors, afflications)"
+            ),
+        }
         maps = split_word_map(words)
         self.assertEqual(len(maps), 2)
         self.assertEqual(maps[0]["english_word"], "bearable")
-        self.assertEqual(maps[1]["english_word"], "light (of burdens and things comparable, troubles, labors, afflications)")
+        self.assertEqual(
+            maps[1]["english_word"],
+            "light (of burdens and things comparable, troubles, labors, afflications)",
+        )
 
         words = {"tolkienian_word": "test", "english_word": "test1, test2 [test3, test4]"}
         maps = split_word_map(words)
@@ -82,7 +106,7 @@ class TestConversion(unittest.TestCase):
         self.assertEqual(maps[0]["english_word"], "knowing")
         self.assertEqual(maps[1]["english_word"], "peace")
         self.assertEqual(maps[2]["english_word"], "as")
-    
+
     def test_stem_is_added(self):
         words = [
             {"v": "Narquelion", "gloss": "Autumn", "stem": "Narqeliond-"},
@@ -103,5 +127,6 @@ class TestConversion(unittest.TestCase):
         self.assertEqual(len(maps), 1)
         self.assertEqual(maps[0]["tolkienian_word"], "sercë (serci-)")
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     unittest.main()

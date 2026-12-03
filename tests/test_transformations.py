@@ -1,5 +1,12 @@
 import unittest
-from eldamo_to_anki.transformations import include_tengwar_info, normalise_quenya_spelling, remove_deprecated_translations, remove_origin_marker
+
+from eldamo_to_anki.transformations import (
+    include_tengwar_info,
+    normalise_quenya_spelling,
+    remove_deprecated_translations,
+    remove_origin_marker,
+)
+
 
 class TestTransformations(unittest.TestCase):
     def test_include_tengwar_info(self):
@@ -11,7 +18,7 @@ class TestTransformations(unittest.TestCase):
         word = {"language": "s", "tolkienian_word": "gaur", "tengwar": "ng-"}
         include_tengwar_info(word)
         self.assertEqual(word["tolkienian_word"], "gaur [ng-]")
-    
+
     def test_do_not_include_tengwar_info_for_quenya_w(self):
         word = {"language": "q", "tolkienian_word": "vingë", "tengwar": "w"}
         include_tengwar_info(word)
@@ -21,29 +28,29 @@ class TestTransformations(unittest.TestCase):
         word = {"language": "q", "tolkienian_word": "míþë"}
         include_tengwar_info(word)
         self.assertEqual(word["tolkienian_word"], "mísë [þ]")
-    
-    def test_include_implicit_tengwar_info_for_w(self):
-        word = {"language": "q", "tolkienian_word": "wilya"} # Replaced at beginning of word
-        include_tengwar_info(word)
-        self.assertEqual(word["tolkienian_word"], "vilya") # No mention of the original spelling
 
-        word = {"language": "q", "tolkienian_word": "Wilya"} # Also works for capital letter
+    def test_include_implicit_tengwar_info_for_w(self):
+        word = {"language": "q", "tolkienian_word": "wilya"}  # Replaced at beginning of word
+        include_tengwar_info(word)
+        self.assertEqual(word["tolkienian_word"], "vilya")  # No mention of the original spelling
+
+        word = {"language": "q", "tolkienian_word": "Wilya"}  # Also works for capital letter
         include_tengwar_info(word)
         self.assertEqual(word["tolkienian_word"], "Vilya")
 
-        word = {"language": "q", "tolkienian_word": "awalda"} # Replaced after vowel
+        word = {"language": "q", "tolkienian_word": "awalda"}  # Replaced after vowel
         include_tengwar_info(word)
         self.assertEqual(word["tolkienian_word"], "avalda")
 
-        word = {"language": "q", "tolkienian_word": "aiwendil"} # Not replaced after ai
+        word = {"language": "q", "tolkienian_word": "aiwendil"}  # Not replaced after ai
         include_tengwar_info(word)
         self.assertEqual(word["tolkienian_word"], "aiwendil")
 
-        word = {"language": "q", "tolkienian_word": "oiwa"} # Not replaced after oi
+        word = {"language": "q", "tolkienian_word": "oiwa"}  # Not replaced after oi
         include_tengwar_info(word)
         self.assertEqual(word["tolkienian_word"], "oiwa")
 
-        word = {"language": "q", "tolkienian_word": "inwe"} # Not replaced after consonant
+        word = {"language": "q", "tolkienian_word": "inwe"}  # Not replaced after consonant
         include_tengwar_info(word)
         self.assertEqual(word["tolkienian_word"], "inwe")
 
@@ -101,5 +108,6 @@ class TestTransformations(unittest.TestCase):
         normalise_quenya_spelling(word)
         self.assertEqual(word["tolkienian_word"], "ëa ëo ië öa Ëa Ëo Ië Öa")
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     unittest.main()

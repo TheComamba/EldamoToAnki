@@ -1,5 +1,6 @@
 import xml.etree.ElementTree as ET
 
+
 def dict_to_xml(tag, d):
     elem = ET.Element(tag)
     for key, val in d.items():
@@ -11,6 +12,7 @@ def dict_to_xml(tag, d):
         else:
             elem.set(key, str(val))
     return elem
+
 
 def list_to_xml(list):
     root = ET.Element("words")

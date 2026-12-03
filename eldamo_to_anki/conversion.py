@@ -16,28 +16,43 @@ from eldamo_to_anki.transformations import (
 
 UNGLOSSED = "[unglossed]"
 
-DEFUNCT_VERBS= ["can", "could", "may", "might", "must", "ought", "quoth", "said", "says", "shall", "should", "would"]
+DEFUNCT_VERBS = [
+    "can",
+    "could",
+    "may",
+    "might",
+    "must",
+    "ought",
+    "quoth",
+    "said",
+    "says",
+    "shall",
+    "should",
+    "would",
+]
+
 
 def find_referenced_word(referencer, all_words):
-    see_element = referencer.find('see')
+    see_element = referencer.find("see")
     if see_element is None:
         return None
-    reference = see_element.get('v')
+    reference = see_element.get("v")
     if reference is None:
         return None
     for word in all_words:
-        if word.get('v') == reference:
+        if word.get("v") == reference:
             return word
     return None
+
 
 def find_translation(all_words, word, args):
     english_word = None
     if args.neo:
-        english_word = word.get('ngloss')
+        english_word = word.get("ngloss")
     if english_word == UNGLOSSED:
         english_word = None
     if english_word is None:
-        english_word = word.get('gloss')
+        english_word = word.get("gloss")
     if english_word == UNGLOSSED:
         english_word = None
     if english_word is None:
@@ -46,17 +61,19 @@ def find_translation(all_words, word, args):
             english_word = find_translation(all_words, referenced_word, args)
     return english_word
 
+
 def get_category(word, categories):
-    category_id = word.get('cat')
+    category_id = word.get("cat")
     if category_id is not None:
         for cat in categories:
             if category_id.startswith(cat.get("id")):
                 return cat.get("label")
     return None
 
+
 def word_to_map(all_words, word, categories, args):
     word_map = {}
-    word_map["tolkienian_word"] = word.get('v')
+    word_map["tolkienian_word"] = word.get("v")
     if word_map.get("tolkienian_word") is None:
         if args.verbose:
             print("Skipping word without value: ")
@@ -68,13 +85,13 @@ def word_to_map(all_words, word, categories, args):
             print("Skipping word without translation: ", word_map.get("tolkienian_word"))
         return None
     word_map["english_word"] = word_map["english_word"].replace("&", "and")
-    word_map["part_of_speech"] = word.get('speech')
-    word_map["stem"] = word.get('stem')
+    word_map["part_of_speech"] = word.get("speech")
+    word_map["stem"] = word.get("stem")
     word_map["category"] = get_category(word, categories)
-    word_map["tengwar"] = word.get('tengwar')
-    word_map["language"] = word.get('l')
+    word_map["tengwar"] = word.get("tengwar")
+    word_map["language"] = word.get("l")
 
-    for key in word_map.keys():
+    for key in word_map:
         if word_map.get(key) is not None:
             word_map[key] = word_map[key].replace(DELIMITER, "")
 
@@ -96,6 +113,7 @@ def word_to_map(all_words, word, categories, args):
         normalise_quenya_spelling(word_map)
 
     return word_map
+
 
 def split_string_outside_parenthesis(string):
     parts = []
@@ -119,6 +137,7 @@ def split_string_outside_parenthesis(string):
 
     return parts
 
+
 def split_word_map(word_map):
     maps = []
     english_words = split_string_outside_parenthesis(word_map["english_word"])
@@ -133,8 +152,9 @@ def split_word_map(word_map):
         maps.append(new_map)
     return maps
 
+
 def needs_added_to(word_map, english_word):
-    if not word_map.get("part_of_speech") == "vb":
+    if word_map.get("part_of_speech") != "vb":
         return False
     if english_word.startswith("to "):
         return False
@@ -145,9 +165,8 @@ def needs_added_to(word_map, english_word):
         return False
     if english_word.startswith("(orig.) to"):
         return False
-    if english_word in DEFUNCT_VERBS:
-        return False
-    return True
+    return english_word not in DEFUNCT_VERBS
+
 
 def words_to_maps(words, categories, args):
     word_maps = []

@@ -1,9 +1,22 @@
 import unittest
-from eldamo_to_anki.deduplication import add_uniqueness_via_field, are_english_duplicates, are_tolkienian_duplicates, make_tolkienian_duplicates_unique, merge_duplicates
+
+from eldamo_to_anki.deduplication import (
+    add_uniqueness_via_field,
+    are_english_duplicates,
+    are_tolkienian_duplicates,
+    make_tolkienian_duplicates_unique,
+    merge_duplicates,
+)
+
 
 class TestDeduplication(unittest.TestCase):
     def test_words_are_tolkienian_duplicates(self):
-        word = {"tolkienian_word": "tolkienian", "english_word": "english", "extra_info": "extra", "part_of_speech": "n"}
+        word = {
+            "tolkienian_word": "tolkienian",
+            "english_word": "english",
+            "extra_info": "extra",
+            "part_of_speech": "n",
+        }
 
         no_tolkienian = word.copy()
         no_tolkienian["tolkienian_word"] = None
@@ -26,7 +39,12 @@ class TestDeduplication(unittest.TestCase):
         self.assertTrue(are_tolkienian_duplicates(word, other_pos))
 
     def test_words_are_english_duplicates(self):
-        word = {"tolkienian_word": "tolkienian", "english_word": "english", "extra_info": "extra", "part_of_speech": "n"}
+        word = {
+            "tolkienian_word": "tolkienian",
+            "english_word": "english",
+            "extra_info": "extra",
+            "part_of_speech": "n",
+        }
 
         no_english = word.copy()
         no_english["english_word"] = None
@@ -52,9 +70,15 @@ class TestDeduplication(unittest.TestCase):
         english_variant["tolkienian_word"] = "other"
         english_variant["english_word"] = "*" + word["english_word"]
         self.assertTrue(are_english_duplicates(word, english_variant))
-    
+
     def test_invalid_words_are_not_duplicates(self):
-        word = {"tolkienian_word": None, "english_word": None, "stem": "stem", "extra_info": "extra", "part_of_speech": "n"}
+        word = {
+            "tolkienian_word": None,
+            "english_word": None,
+            "stem": "stem",
+            "extra_info": "extra",
+            "part_of_speech": "n",
+        }
 
         self.assertFalse(are_tolkienian_duplicates(word, word))
         self.assertFalse(are_english_duplicates(word, word))
@@ -68,7 +92,7 @@ class TestDeduplication(unittest.TestCase):
         add_uniqueness_via_field(words, "test")
         for word in words:
             self.assertNotIn("extra_info", word)
-    
+
     def test_adding_uniqueness_via_field_with_one_deviant_adds_to_all(self):
         words = [
             {"tolkienian_word": "sívë", "english_word": "knowing", "test": "test"},
@@ -124,7 +148,7 @@ class TestDeduplication(unittest.TestCase):
         merge_duplicates(words, "english_word")
         self.assertEqual(words[0]["english_word"], "*seeing")
         self.assertIsNone(words[1]["english_word"])
-    
+
     def test_merging_duplicates_with_provided_alternatives(self):
         words = [
             {"tolkienian_word": "(a)lá", "english_word": "yes"},
@@ -165,5 +189,6 @@ class TestDeduplication(unittest.TestCase):
         self.assertNotIn("extra_info", words[0])
         self.assertNotIn("extra_info", words[1])
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     unittest.main()

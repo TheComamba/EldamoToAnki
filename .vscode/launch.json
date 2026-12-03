@@ -5,14 +5,9 @@
             "name": "Tests",
             "type": "debugpy",
             "request": "launch",
-            "module": "unittest",
+            "module": "pytest",
             "args": [
-                "discover",
-                "-v",
-                "-s",
-                "tests",
-                "-t",
-                "."
+                "-v"
             ],
             "justMyCode": true,
             "cwd": "${workspaceFolder}",

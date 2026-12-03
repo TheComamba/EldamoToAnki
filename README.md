@@ -33,7 +33,7 @@ If you want to curate your own version of a list you can use the [`generate.py`]
 ```
 python3 generate.py <language>
 ```
-Depending on your Python install, the first command may be `py` or `python` instead.
+Depending on your Python install, the first command may be `py` or `python` instead. The script needs the [`requests`](https://pypi.org/project/requests/) package (`pip install requests`). Alternatively, use `_scripts/run.sh <language>` (see [Development](#development)), which takes care of that for you.
 
 For the `<language>` argument, type the name of the language, or its id (usually its first letter).
 
@@ -49,11 +49,26 @@ You can add optional arguments:
 - `--check-for-updates`: Forces a re-download of the Eldamo database.
 - `--verbose`: Print more output.
 
-You can check out the [`generate_all.sh`][generate_all.sh] script for example usages.
+You can check out the [`_scripts/generate_all.sh`][generate_all.sh] script for example usages.
 
 [Neo-Quenya](https://eldamo.org/content/language-pages/lang-nq.html) draws from words from (Late) Quenya, Middle Quenya, and fan inventions.
 
 [Neo-Sindarin](https://eldamo.org/content/word-indexes/words-ns.html?neo) draws from words from Sindarin, Noldorin, and fan inventions.
+
+# Development
+
+The developer scripts in `_scripts/` are bash scripts for Linux and macOS. All of them can be called from any directory and use the virtual environment in `.venv/`, which they create on first use.
+
+| Script | Purpose |
+|---|---|
+| `_scripts/setup.sh` | Create `.venv` and install the project with dev dependencies |
+| `_scripts/run.sh [ARGS]` | Run `generate.py` from the repository root, e.g. `_scripts/run.sh Quenya --neo` |
+| `_scripts/generate_all.sh [ARGS]` | Regenerate every list in `output/` |
+| `_scripts/lint.sh [--fix]` | Run ruff (lint + format check); `--fix` applies fixes and reformats |
+| `_scripts/test.sh [PYTEST ARGS]` | Run `lint.sh`, then pytest |
+| `_scripts/update.sh` | Upgrade all dependencies to the newest allowed versions (only releases at least one day old) |
+
+Shared logic lives in `_scripts/lib/shared.sh`.
 
 # Design Decisions
 
@@ -142,7 +157,7 @@ Almost all the credit here goes to [Paul Strack][pfstrack], maintainer of the [E
 [eldamo-data]: https://github.com/pfstrack/eldamo/tree/master/src/data
 [pfstrack]: https://github.com/pfstrack
 [generate.py]: https://github.com/TheComamba/EldamoToAnki/blob/main/generate.py
-[generate_all.sh]: https://github.com/TheComamba/EldamoToAnki/blob/main/generate_all.sh
+[generate_all.sh]: https://github.com/TheComamba/EldamoToAnki/blob/main/_scripts/generate_all.sh
 [output]: https://github.com/TheComamba/EldamoToAnki/tree/main/output
 [neo-quenya]: https://ankiweb.net/shared/info/1556726257
 [neo-sindarin]: https://ankiweb.net/shared/info/1398531602?cb=1717323372536

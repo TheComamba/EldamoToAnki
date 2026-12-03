@@ -1,11 +1,13 @@
 from eldamo_to_anki.variants import remove_duplicate_translations
 
+
 def find_tolkienian_duplicates(all_words, word_input):
     duplicates = []
     for word_iter in all_words:
         if are_tolkienian_duplicates(word_input, word_iter):
             duplicates.append(word_iter)
     return duplicates
+
 
 def are_tolkienian_duplicates(word1, word2):
     if word1.get("tolkienian_word") is None or word2.get("tolkienian_word") is None:
@@ -14,10 +16,8 @@ def are_tolkienian_duplicates(word1, word2):
         return False
     tw1 = word1.get("tolkienian_word")
     tw2 = word2.get("tolkienian_word")
-    if tw1 == tw2:
-        return True
-    else:
-        return False
+    return tw1 == tw2
+
 
 def find_english_duplicates(all_words, word_input):
     duplicates = []
@@ -25,6 +25,7 @@ def find_english_duplicates(all_words, word_input):
         if are_english_duplicates(word_input, word_iter):
             duplicates.append(word_iter)
     return duplicates
+
 
 def are_english_duplicates(word1, word2):
     if word1.get("english_word") is None or word2.get("english_word") is None:
@@ -37,16 +38,12 @@ def are_english_duplicates(word1, word2):
     for marker in UNCERTAINTY_MARKERS:
         ew1 = ew1.replace(marker, "")
         ew2 = ew2.replace(marker, "")
-    if ew1 == ew2:
-        return True
-    else:
-        return False
+    return ew1 == ew2
+
 
 def is_field_same_for_all(duplicates, field):
-    for word in duplicates:
-        if word.get(field) != duplicates[0].get(field):
-            return False
-    return True
+    return all(word.get(field) == duplicates[0].get(field) for word in duplicates)
+
 
 def field_exists_for_all_true_duplicates(duplicates, field, word_to_compare_to):
     for word in duplicates:
@@ -58,22 +55,29 @@ def field_exists_for_all_true_duplicates(duplicates, field, word_to_compare_to):
             return False
     return True
 
+
 def add_uniqueness_via_field(duplicates, field):
     for word in duplicates:
         field_breaks_duplication = not is_field_same_for_all(duplicates, field)
-        if field_breaks_duplication and field_exists_for_all_true_duplicates(duplicates, field, word):
+        if field_breaks_duplication and field_exists_for_all_true_duplicates(
+            duplicates, field, word
+        ):
             if word.get("extra_info") is None:
                 word["extra_info"] = ""
             else:
                 word["extra_info"] += ", "
             word["extra_info"] += word.get(field)
 
+
 def invalidate_word(word):
     word["tolkienian_word"] = None
     word["english_word"] = None
 
+
 def merge_duplicates(duplicates, field_to_merge):
-    values_to_merge = [word.get(field_to_merge) for word in duplicates if word.get(field_to_merge) is not None]
+    values_to_merge = [
+        word.get(field_to_merge) for word in duplicates if word.get(field_to_merge) is not None
+    ]
     values_to_merge = remove_duplicate_translations(values_to_merge)
 
     merged_values = "; ".join(values_to_merge)
@@ -84,6 +88,7 @@ def merge_duplicates(duplicates, field_to_merge):
         else:
             invalidate_word(duplicates[i])
 
+
 def make_tolkienian_duplicates_unique(duplicates):
     add_uniqueness_via_field(duplicates, "part_of_speech")
     duplicates = find_tolkienian_duplicates(duplicates, duplicates[0])
@@ -93,16 +98,27 @@ def make_tolkienian_duplicates_unique(duplicates):
     if len(duplicates) > 1:
         merge_duplicates(duplicates, "english_word")
 
+
 def is_extra_info_necessary(word_with_extra_info, all_words):
-    duplicates = [word for word in all_words if word.get("tolkienian_word") == word_with_extra_info.get("tolkienian_word")]
-    duplicates = [word for word in duplicates if word.get("english_word") != word_with_extra_info.get("english_word")]
+    duplicates = [
+        word
+        for word in all_words
+        if word.get("tolkienian_word") == word_with_extra_info.get("tolkienian_word")
+    ]
+    duplicates = [
+        word
+        for word in duplicates
+        if word.get("english_word") != word_with_extra_info.get("english_word")
+    ]
     return len(duplicates) > 0
+
 
 def remove_unnecessary_extra_info(all_words):
     for word in all_words:
         hasExtraInfo = word.get("extra_info") is not None
         if hasExtraInfo and not is_extra_info_necessary(word, all_words):
             word["extra_info"] = None
+
 
 def remove_duplications(all_words):
     for word in all_words:

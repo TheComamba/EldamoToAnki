@@ -3,6 +3,7 @@ import os
 DELIMITER = "|"
 OUTPUT_DIR = "output"
 
+
 def format_word(word):
     tolkienian = word.get("tolkienian_word")
     extra_info = word.get("extra_info")
@@ -20,6 +21,7 @@ def format_word(word):
 
     return formatted_word
 
+
 def format_words(words):
     formatted_words = []
     for word in words:
@@ -29,6 +31,7 @@ def format_words(words):
     formatted_words.sort()
     return formatted_words
 
+
 def write_to_file(args, languages, words):
     language_name = languages[0].get("name")
     if args.neo:
@@ -37,7 +40,7 @@ def write_to_file(args, languages, words):
         os.makedirs(OUTPUT_DIR)
     filename = OUTPUT_DIR + "/" + language_name + ".txt"
 
-    with open(filename, 'w') as f:
+    with open(filename, "w") as f:
         for word in words:
             f.write(word)
 

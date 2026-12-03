@@ -26,10 +26,11 @@ DIACRITIC_REPLACEMENTS = [
     ("ü", "u"),
     ("Ü", "U"),
     ("ÿ", "y"),
-    ("Ÿ", "Y")
+    ("Ÿ", "Y"),
 ]
 
-SORTED_MARKERS = ['!', '*', '?', '†', '(lit.)', '(orig.)']
+SORTED_MARKERS = ["!", "*", "?", "†", "(lit.)", "(orig.)"]
+
 
 def is_contained_in_variants(word, variant):
     if word == variant:
@@ -53,21 +54,23 @@ def is_contained_in_variants(word, variant):
             variant = variant.replace(diacritic[0], diacritic[1])
 
     if has_marker:
-        word = re.sub(MARKER_PATTERN, '', word)
+        word = re.sub(MARKER_PATTERN, "", word)
 
     if is_variant:
         longer_variant = variant.replace("(", "").replace(")", "")
-        shorter_variant = re.sub(r'\(.*?\)', '', variant).strip()
-        return word == longer_variant or word == shorter_variant
+        shorter_variant = re.sub(r"\(.*?\)", "", variant).strip()
+        return word in (longer_variant, shorter_variant)
     else:
         return word == variant
 
+
 def translations_sorter(x):
     primary_sorting_criterium = 0
-    for (index, marker) in enumerate(SORTED_MARKERS):
+    for index, marker in enumerate(SORTED_MARKERS):
         if marker in x:
             primary_sorting_criterium = index + 1
     return (primary_sorting_criterium, x)
+
 
 def remove_duplicate_translations(words):
     deduped = words.copy()
